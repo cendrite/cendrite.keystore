@@ -28,6 +28,13 @@ internal sealed class KeyBundleRepository(KeystoreDbContext context) : IKeyBundl
         return await query.FirstOrDefaultAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<KeyBundle>> GetByUserIdAsync(Guid userId, CancellationToken ct = default)
+    {
+        return await context.KeyBundle
+            .Where(kb => kb.UserId == userId)
+            .ToListAsync(ct);
+    }
+
     public async Task DeleteAsync(KeyBundle entity, CancellationToken cancellationToken = default)
     {
         context.KeyBundle.Remove(entity);
