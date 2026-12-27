@@ -32,6 +32,7 @@ public static class MasstransitExtensions
     {
         services.AddMassTransit(x =>
         {
+            x.SetEndpointNameFormatter(new DefaultEndpointNameFormatter("Keystore-", false));
             x.AddConsumers(consumerAssembly);
 
             x.UsingRabbitMq((context, cfg) =>
